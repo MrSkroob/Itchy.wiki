@@ -23,4 +23,14 @@ Grammar for `<var>`: `<var> ::= <Symbol> [<slice>]`
 <symbol> [<slice>]
 ```
 
-An equation can be anything that evaluates to something. So: `1+2` is an expression, but `define foo() {}` is not. `1+2` can evaluate to `3`, but `define foo() {}` can't evaluate to anything meaningful.
+```
+ bar   =        0
+<var> <Assign> <equation>
+
+ bar[0]  =        0
+<var>   <Assign> <equation>
+ bar   +=       7 + 5
+<var> <Assign> <equation>
+```
+
+An equation can be anything that evaluates to something. So: `1+2` is an expression, but `define foo() {}` is not. `1+2` can evaluate to `3`, but `define foo() {}` can't evaluate to anything meaningful. 

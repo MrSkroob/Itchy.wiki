@@ -3,3 +3,4 @@ Welcome to the Itchy wiki! Here, you'll find resources on the Language Reference
 - [Introduction](https://github.com/MrSkroob/Itchy/wiki/Introduction)
 - [Source files and targets](https://github.com/MrSkroob/Itchy/wiki/Source-files-and-targets)
 - [Types](https://github.com/MrSkroob/Itchy/wiki/Types)
+- [Variables](https://github.com/MrSkroob/Itchy/wiki/Variables)

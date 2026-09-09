@@ -1,8 +1,9 @@
 # Primitives
-Since the Scratch VM is written in Javascript, a lot of the types mirror Javascript's implementation exactly.
-- `number`: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number
-- `string`: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String
-- `bool`: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+Since the Scratch VM is written in Javascript, a lot of the types mirror Javascript's implementation exactly. If you want to know what happens if you try and use a massive integer, please refer to https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number or any other relevant documentation.
+- `number`: identically to Javascript, this can be floats, integers, positive and negative numbers.
+- `string`: a *string* of characters. "Hello world!"
+- `bool`: `true` or `false`. 
+- `var`: this is Itchy's `any` type. So why isn't it called `any`? This is because `any` can match with *any* type, while `var` can match with anything *except* `list`. This is because in Scratch, variables and lists are completely separate entities. 
 
 # Non primitives
 - `list`: unlike Javascript, Python, or other languages, a `list` in Itchy is not a first class object. In other words, it can't be passed as a parameter or directly manipulatable. While it can be passed in as a parameter, the compiler will warn you that it will give you unexpected behaviour. Scratch will convert any `list`s into space separated `string`s. This means that something like `[1, 2, 3]` will be converted into `"1 2 3"`. 

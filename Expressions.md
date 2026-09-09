@@ -12,6 +12,8 @@ These are the building blocks. You cannot simplify them down any further. Things
 "[" [<varlist1>] "]"
 ```
 
+This is identical to clearing a list in Scratch, then calling `additemtolist` repeatedly. 
+
 # Variable references
 You reference a variable by naming it. So:
 ```

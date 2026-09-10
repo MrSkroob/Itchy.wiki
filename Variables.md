@@ -41,11 +41,6 @@ As mentioned above, all variables with the `shared` keyword are global by defaul
 This does not necessarily mean they are 'local'. You can tell since variable definitions are only allowed at the top of the file. This means that any part of your source file can access that variable. 
 
 What's different are parameters. 
-Parameters are defined as: `<argtype> ::= <Symbol> <Colon> <Type>`
-```
- baz      :       var
-<Symbol> ":" <Type>
-```
 These are only accessible within the function. So:
 ```
 define foo(baz: var) {
@@ -55,6 +50,11 @@ baz = 0 // undefined error
 ```
 
 # Parameters
+Grammar for parameters: `<argtype> ::= <Symbol> <Colon> <Type>`
+```
+ baz      :       var
+<Symbol> ":" <Type>
+```
 Parameters are different to variables. As mentioned above, they are scoped to only exist within functions. They are also read only. This means that
 ```
 define foo(baz: var) {

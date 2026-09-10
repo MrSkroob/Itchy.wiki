@@ -2,8 +2,10 @@
 Grammar for variable definition: `<vardefstat> ::= [<Shared>] <Type> <Symbol> <StatementSeparator>`. 
 
 ```
- shared   var    foo      ;
-<Shared> <Type> <Symbol> <StatementSeparator>
+  shared    var    foo      ;
+[<Shared>] <Type> <Symbol> <StatementSeparator>
+            var    foo      ;
+[<shared>] <Type> <Symbol> <StatementSeparator>
 ```
 
 The `shared` keyword signifies whether the variable is a global variable or not. A global variable can be accessed by all `.itch` files in your project. This is identical to the `For all sprites` and `For this sprite only` options when defining a variable in Scratch. 

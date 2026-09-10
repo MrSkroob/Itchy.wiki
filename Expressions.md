@@ -33,3 +33,19 @@ name = sensing_answer() // here, the sensing_answer() is the answer block in scr
 looks_say(operator_join("My name is ", name)
 ```
 Some Scratch blocks cannot be called this way. This is because they do not return anything. You can imagine the blocks not 'fitting' together. (You can't fit a `move 10 steps` block into an `and` block, can you?)
+
+# Operators
+Itchy has most operators (we follow Scratch's conventions): `+,-,*,/,and,or,not,==,>,<`. The `%` (mod) and `^` (exponent) operators are missing, but are fulfilled by the `operator_mathop` function. 
+
+# Operator precedence
+You should know BEDMAS (Brackets, Exponent, Division, Multiplication, Addition, Subtraction). Itchy follows the same order:
+1. `()`
+2. `- | not`
+3. `* | / | and | or`
+4. `+ | -`
+5. `== | > | < | in`
+
+# Type caviats
+Mathematical operators expect numbers on both sides. Despite `1 + "two"` being an accepted expression in Scratch, it produces "" (an empty string). This is probably not what you want, so `Itchy` explicitly forbids it. 
+
+Another restriction is `"hello" and "world"`. In some languages, strings can evaluate to `true`, so you can check if a string is empty by doing `if string`. In Scratch, the blocks are fundamentally incompatible. `and` has two diamond shapes. This means that round blocks (reporters) cannot fit, so the compiler forbids this. 

@@ -34,3 +34,41 @@ Grammar for `<var>`: `<var> ::= <Symbol> [<slice>]`
 ```
 
 An equation can be anything that evaluates to something. So: `1+2` is an expression, but `define foo() {}` is not. `1+2` can evaluate to `3`, but `define foo() {}` can't evaluate to anything meaningful. 
+
+# Scoping
+As mentioned above, all variables with the `shared` keyword are global by default. If they do not, then the variables are only accessible by the file itself. 
+
+This does not necessarily mean they are 'local'. You can tell since variable definitions are only allowed at the top of the file. This means that any part of your source file can access that variable. 
+
+What's different are parameters. 
+Parameters are defined as: `<argtype> ::= <Symbol> <Colon> <Type>`
+```
+ baz      :       var
+<Symbol> ":" <Type>
+```
+These are only accessible within the function. So:
+```
+define foo(baz: var) {
+}
+
+baz = 0 // undefined error
+```
+
+# Parameters
+Parameters are different to variables. As mentioned above, they are scoped to only exist within functions. They are also read only. This means that
+```
+define foo(baz: var) {
+    baz = 1 // not valid
+    baz += 1 // also not valid
+    return baz + 1 // baz itself is not being modified, so this is allowed.
+}
+```
+Parameters also guard against invalid types. So:
+```
+define adder(a: number, b: number) {
+    return a + b
+}
+
+
+adder("one", 2) // InvalidTypeError
+```

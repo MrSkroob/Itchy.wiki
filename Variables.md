@@ -52,7 +52,7 @@ baz = 0 // undefined error
 # Parameters
 Grammar for parameters: `<argtype> ::= <Symbol> <Colon> <Type>`
 ```
- baz      :       var
+ baz      :   var
 <Symbol> ":" <Type>
 ```
 Parameters are different to variables. As mentioned above, they are scoped to only exist within functions. They are also read only. This means that

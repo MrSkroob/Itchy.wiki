@@ -1,5 +1,5 @@
 All statements that do not end in `}` need a `;` to end the statement. Internally, they're called statement separators. 
-```lua
+```
 motion_movesteps(10); // good
 motion_movesteps(10) // bad
 
@@ -18,7 +18,7 @@ Think of these as the regular blocks in Scratch; move(10) is a good example.
 # Control flow
 
 Itchy has if and else statements and has also abstracted away `elseif`. This means that instead of doing:
-```lua
+```
 if <expression> {
     ...
 }
@@ -32,7 +32,7 @@ else {
 }
 ```
 You can do:
-```lua
+```
 if <expression> {
     ...
 }
@@ -56,8 +56,15 @@ Grammar for for loops:
 The first equation is the start number; the second equation is the stop number; the third number is the increment. 
 
 So if you want to count from 1 to 10, you do:
-```java
+```
 for i = 1, 10, 1 {
     looks_say(i);
+}
+// ...and in reverse
+for i = 10, 1, -1 {
+    looks_say(i);
+}
+// and something nonsensical:
+for i = 10, 1, 1 {
 }
 ```

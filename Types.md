@@ -8,3 +8,37 @@ Since the Scratch VM is written in Javascript, a lot of the types mirror Javascr
 # Non primitives
 - `list`: unlike Javascript, Python, or other languages, a `list` in Itchy is not a first class object. In other words, it can't be passed as a parameter or directly manipulatable. While it can be passed in as a parameter, the compiler will warn you that it will give you unexpected behaviour. Scratch will convert any `list`s into space separated `string`s. This means that something like `[1, 2, 3]` will be converted into `"1 2 3"`. 
 - `function`: Itchy actually supports functions (not procedures!). This means that functions can return things. That said, it is also not a first class object - you cannot pass it in anything. 
+
+# Type checking
+The Itchy compiler tries to enforce types between things. If you use the LSP, hovering over a function will tell you what it'll return. If it shows `nothing`, then you cannot use it in an expression (i.e. x = functionCall()). As long as the function is compatible with one of the types, and vice versa, then the type check will pass.
+
+For example:
+
+```
+number variable
+
+
+define foo(switch: bool) {
+     if bool == true {
+         return 1;
+     }
+     else {
+         return "two";
+     }
+}
+
+
+variable = foo(false); // this is okay, even if during runtime foo() will return 1.
+```
+
+Here's a handy table for comparing what type works with what:
+
+| Type | Compatible with |
+|---|---|
+| `var` | `var`<br>`string`<br>`number`<br>`bool` |
+| `list` | `list`<br>`string` |
+| `string` | `string`<br>`list`<br>`var` |
+| `number` | `number`<br>`var` |
+| `bool` | `bool`<br>`var` |
+| `unknown` | `unknown` |
+| `nothing` |  |

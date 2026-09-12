@@ -31,6 +31,31 @@ define foo(switch: bool) {
 variable = foo(false); // this is okay, even if during runtime foo() will return 1.
 ```
 
+It's recommended that whenever you define a variable, you try to use the most narrow type possible. Avoid using `var` unless you're planning for a function to accept multiple types. Even so, it might be better to do:
+
+```
+define genericMethod(value: var, type: string) {
+    if type == "number" {
+        return var + 1;
+    }
+    elseif type == "string" {
+        return var[0]
+    }
+}
+
+
+define numberMethod(value: number) {
+    return genericMethod(value, "number");
+}
+
+
+define stringMethod(value: string) {
+    return genericMethod(value, "string");
+}
+```
+but there's some additional overhead where the compiler needs to write additional blocks to support return statements. As always, try to balance readability and performance. 
+
+
 Here's a handy table for comparing what type works with what:
 
 | Type | Compatible with |

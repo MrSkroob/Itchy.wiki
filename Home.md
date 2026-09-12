@@ -6,3 +6,5 @@ Welcome to the Itchy wiki! Here, you'll find resources on the Language Reference
 - [Variables](https://github.com/MrSkroob/Itchy/wiki/Variables)
 - [Expressions](https://github.com/MrSkroob/Itchy/wiki/Expressions)
 - [Statements](https://github.com/MrSkroob/Itchy/wiki/Statements)
+- [Errors and Warnings](https://github.com/MrSkroob/Itchy/wiki/Errors-and-Warnings)
+- [API Reference]

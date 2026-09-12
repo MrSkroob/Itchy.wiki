@@ -7,4 +7,4 @@ Welcome to the Itchy wiki! Here, you'll find resources on the Language Reference
 - [Expressions](https://github.com/MrSkroob/Itchy/wiki/Expressions)
 - [Statements](https://github.com/MrSkroob/Itchy/wiki/Statements)
 - [Errors and Warnings](https://github.com/MrSkroob/Itchy/wiki/Errors-and-Warnings)
-- [API Reference](https://github.com/MrSkroob/Itchy/wiki/API-Reference)
+- [Programming Interface](https://github.com/MrSkroob/Itchy/wiki/Programming-Interface)

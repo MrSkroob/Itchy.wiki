@@ -18,6 +18,8 @@ You cannot assign a variable at the same time as the definition. So: `shared var
 Grammar for assigning variable: `<varassignstat> ::= <var> <Assign> <equation>`.
 Grammar for `<var>`: `<var> ::= <Symbol> [<slice>]`
 
+> Note: Defining variables in `stage.itch` will **always** be a `shared` variable, whether you have written `shared` or not.
+
 ```
  bar      [0]
 <Symbol> [<slice>]

@@ -5,3 +5,4 @@ Welcome to the Itchy wiki! Here, you'll find resources on the Language Reference
 - [Types](https://github.com/MrSkroob/Itchy/wiki/Types)
 - [Variables](https://github.com/MrSkroob/Itchy/wiki/Variables)
 - [Expressions](https://github.com/MrSkroob/Itchy/wiki/Expressions)
+- [Statements](https://github.com/MrSkroob/Itchy/wiki/Statements)

@@ -71,4 +71,33 @@ for i = 10, 1, 1 {
     looks_say(i) // this never runs
 }
 
+For loops replaces `repeat` blocks; do not fear, for loops are compiled into repeat blocks in the end. As a side effect:
+
 ```
+for i = 1, 10, 1 {
+    i += 1
+    looks_say(i);
+}
+```
+
+`i` will increase, but the for loop will still repeat 10 times. 
+
+```
+
+# While loops
+To help introduce the ideas of `while` loops, we've replaced `repeat until` blocks with `while`. 
+Grammar: 
+```
+ while   true
+"while" <expression> 
+```
+Internally, the compiler uses a `repeat until` block, but uses a `not`. So: `true` becomes the tautology: `not true == false`. 
+
+# Return
+Currently, you may only return one thing at a time. So:
+```
+return foo, bar;
+```
+is not allowed. 
+
+Additionally, due to the nature of list representation in Scratch, returning a list will convert it into a string separated list. The compiler will warn you about this.

@@ -101,3 +101,7 @@ return foo, bar;
 is not allowed. 
 
 Additionally, due to the nature of list representation in Scratch, returning a list will convert it into a string separated list. The compiler will warn you about this.
+
+Internally, every method that has a `return` statement has their own return stack. Prior to the function call, a slot is appended to the stack; this slot has a `thread_id` so multiple `event`s can call this function without conflict. When finishing execution, the values are popped out and assigned to the relevant variable. 
+
+Anything that the compiler generates automatically will always have a `:` in the name.

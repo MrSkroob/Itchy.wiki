@@ -53,6 +53,8 @@ Grammar for for loops:
  for   i        in   numbers
 "for" <Symbol> "in" <var>
 ```
+If you decide to use for-in loops, please note that only `list`s and `string`s can be used in var.
+
 The first equation is the start number; the second equation is the stop number; the third number is the increment. 
 
 So if you want to count from 1 to 10, you do:
@@ -66,5 +68,7 @@ for i = 10, 1, -1 {
 }
 // and something nonsensical:
 for i = 10, 1, 1 {
+    looks_say(i) // this never runs
 }
+
 ```

@@ -14,11 +14,11 @@ The `Type` can be a `var, list, bool, number` or `string`.
 
 You cannot assign a variable at the same time as the definition. So: `shared var foo = 1;` is syntactically incorrect.
 
+> Note: Defining variables in `stage.itch` will **always** be a `shared` variable, whether you have written `shared` or not.
+
 # Assigning Variables
 Grammar for assigning variable: `<varassignstat> ::= <var> <Assign> <equation>`.
 Grammar for `<var>`: `<var> ::= <Symbol> [<slice>]`
-
-> Note: Defining variables in `stage.itch` will **always** be a `shared` variable, whether you have written `shared` or not.
 
 ```
  bar      [0]

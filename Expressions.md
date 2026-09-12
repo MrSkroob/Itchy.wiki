@@ -25,6 +25,17 @@ event event_whenflagclicked() {
 }
 ```
 
+# Assets
+It's a good habit to use the asset datatype when naming sprites, costumes, sounds and messages. These can be used as constants. Internally, they're treated identically to the `string` type. They're written as: `@sprite("sprite 1")`, `@costume("costume 1")`, `@sound("meow")` and `@message("message 1")`. 
+
+For example:
+```
+event_broadcast(@message("message 1")); // this works. LSP supports renaming and autocomplete.
+event_broadcast("message 1") // this also works, but isn't recommended if you're using the LSP.
+
+looks_switchcostumeto(@costume("costume 1"));
+```
+
 # Function/reporter calls
 A reporter is any round block in Scratch. When you place them in a variable, the variable changes to the reporter's value. These are identical to function expressions in Scratch.
 ```

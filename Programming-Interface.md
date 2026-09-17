@@ -5,6 +5,9 @@ Blocks in Scratch are either "stack" blocks, "reporter" blocks or "hat" blocks. 
 `effect: string`
 > Must be one of: ["color", "fisheye", "whirl", "pixelate", "mosaic", "brightness", "ghost"]
 
+`soundeffect: string`
+> Must be one of: ["PITCH", "PAN LEFT/RIGHT"]
+
 `message: string`
 > These can be either existing or non-existing messages. If the messages do not exist, they are defined. 
 
@@ -16,6 +19,12 @@ Blocks in Scratch are either "stack" blocks, "reporter" blocks or "hat" blocks. 
 
 `costume_property: string`
 > Must be one of: ["name", "number"]
+
+`operator: string`
+> Must be one of: ["abs", "floor", "ceiling", "sqrt", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "e ^", "10 ^"]
+
+`keys: string`
+> Must be one of: ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "space", "up arrow", "down arrow", "right arrow", "left arrow", "any"]
 
 ## Looks
 (scratch block) `looks_switchbackdropto(BACKDROP: string)` -> nothing
@@ -54,3 +63,98 @@ Blocks in Scratch are either "stack" blocks, "reporter" blocks or "hat" blocks. 
 (scratch block) `sound_stopallsounds`() -> nothing
 
 > Stops playback of all currently playing sounds. Also resets their progress back to the start. There is currently no way of pausing sounds in Scratch.
+
+(scratch block) `sound_changeeffectby`(CHANGE: number, effect: sound_effect) -> nothing
+
+> Changes the sound effect strength by CHANGE.
+
+(scratch block) `sound_seteffectto`(VALUE: number, effect: sound_effect) -> nothing
+
+> Sets the sound effect strength to VALUE.
+
+(scratch block) `sound_cleareffects`() -> nothing
+
+> Resets all sound effect strengths to 0. 
+
+(scratch block) `sound_changevolumeby`(VOLUME: number) -> nothing
+
+> Changes the volume by VOLUME. Caps out at 100. 
+
+(scratch block) `sound_setvolumeto`(VOLUME: number) -> nothing
+
+> Sets the volume to VOLUME.
+
+(scratch reporter) `sound_volume`() -> number
+
+> Returns the volume [0, 100].
+
+## Operators
+
+(scratch reporter) `operator_mod`(NUM1: number, NUM2: number) -> number
+
+> Modulus: NUM1 % NUM2
+
+(scratch reporter) `operator_round`(NUM: number) -> number
+
+> Returns the rounded NUM. 0.5 becomes 1, 0.4 becomes 0. 
+
+(scratch reporter) `operator_join`(STRING1: string, STRING2: string) -> string
+
+> Returns a STRING1 and STRING2 joined together.
+
+(scratch reporter) `operator_letter_of`(LETTER: number, STRING: string) -> string
+
+> Returns the LETTER(st/rd/th) letter of STRING.
+
+(scratch reporter) `operator_length`(STRING: string) -> number
+
+> Returns the length of STRING.
+
+(scratch reporter) `operator_contains`(STRING1: string, STRING2: string) -> bool
+
+> Returns if STRING1 contains STRING2.
+
+(scratch reporter) `operator_mathop`(NUM: number, OPERATOR: operator) -> number
+
+> Returns the mathematical operation applied by OPERATOR on NUM.  
+
+## Events
+(scratch event) `event_whenflagclicked`()
+
+> Executes code when the green flag is clicked.
+
+(scratch event) `event_whenkeypressed`(KEY_OPTION: keys)
+
+> Executes code when a key specified is pressed. If the key is held down, it will run the code once. Then, after a delay, the event will execute code a few times per second. This mirrors typing behaviour. 
+
+(scratch event) `event_whengreaterthan`(VALUE: number, WHENGREATERTHANMENU: string)
+
+> Triggers an event when GREATERTHANMENU exceeds VALUE. GREATERTHANMENU expects ["LOUDNESS", "TIMER"] only.
+
+(scratch event) `event_whenbroadcastreceived`(BROADCAST_OPTION: message)
+
+> Executes code when the message BROADCAST_OPTION is sent. 
+
+(scratch block) `event_broadcast`(BROADCAST_INPUT: message)
+
+> Sends the message BROADCAST_INPUT
+
+(scratch block) `event_broadcastandwait`(BROADCAST_INPUT: message)
+
+> Sends the message BROADCAST_INPUT and yields until the code finishes executing. 
+
+## Control
+(scratch block) `control_wait`(DURATION: number) -> nothing
+
+> Yields DURATION seconds. 
+
+(scratch block) `control_wait_until`(CONDITION: boolean) -> nothing
+
+> Waits until the given CONDITION is true. 
+
+(scratch block) `control_stop`(STOP_OPTION: string) -> nothing
+
+> Stops code from being executed instantly. STOP_OPTION must be one of: ["this script", "all", "other scripts in sprite"]. This block is used internally by the assembler for `return` statements. 
+
+(scratch block) `
+

@@ -156,5 +156,74 @@ Blocks in Scratch are either "stack" blocks, "reporter" blocks or "hat" blocks. 
 
 > Stops code from being executed instantly. STOP_OPTION must be one of: ["this script", "all", "other scripts in sprite"]. This block is used internally by the assembler for `return` statements. 
 
-(scratch block) `
+(scratch block) `control_create_clone_of`(CLONE_OPTION: string) -> nothing
+
+> Creates a copy of a sprite, including the blocks. The new sprite will have code executed under `control_start_as_clone`. Note that code will be executed more than once if under the same event. For example:
+```
+event event_whenbroadcastreceived(@message("message1")) {
+    score += 1;
+}
+```
+> If there's more than once clone with this code, score will increase by the number of clones there are of that sprite.
+
+## Sensing
+(scratch block) `sensing_askandwait`(QUESTION: string) -> nothing
+
+> Prompts the user to answer a question. 
+
+(scratch reporter) `sensing_answer`() -> string
+
+> Whatever the user typed in for `sensing_askandwait` will be returned by `sensing_answer`. The contents of `sensing_answer` will change every time `sensing_askandwait` is called. 
+
+(scratch reporter) `sensing_keypressed`(KEY_OPTION: keys) -> bool
+
+> Returns true if a `KEY_OPTION` is pressed down.
+
+(scratch reporter) `sensing_mousedown`() -> bool
+
+> Returns true if the left mouse button is pressed down.
+
+(scratch reporter) `sensing_mousex`() -> number
+
+> Returns the x coordinate of the mouse on the screen. Is capped by the screen size.
+
+(scratch reporter) `sensing_mousey`() -> number
+
+> Returns the y coordinate of the mouse on the screen. Is capped by the screen size.
+
+(scratch reporter) `sensing_loudness`() -> number
+
+> Returns the volume of the microphone. Is capped between 0 and 100. 
+
+(scratch reporter) `sensing_timer`() -> number
+
+> Returns the current time. The timer is a monotonic real-time timer. This is useful for checking if time has elapsed rather than incrementing your own variable timer block. The timer will start incrementing the moment the green flag is pressed. It will not stop even if the stop button is pressed. 
+
+(scratch block) `sensing_resettimer`() -> nothing
+
+> Resets the timer to 0.0s. 
+
+(scratch reporter) `sensing_of`(OBJECT: string, PROPERTY: string) -> string | number | var
+
+> Returns the property of a given `OBJECT` (sprite or stage). The property could be the variable, costume number, volume, x position, y position, etc. Please note that currently the LSP doesn't provide autocomplete for the available properties. We're still working on that!
+
+(scratch reporter) `sensing_current`(CURRENTMENU: string) -> number
+
+> Returns the current "year", "month", "date", "dayofweek", "hour", "minute" or "second". 
+
+(scratch reporter) `sensing_dayssince2000`() -> number
+
+> Returns the number of days since January 1st, 2000. 
+
+(scratch reporter) `sensing_username`() -> string
+
+> Returns the user's username. Does not work offline.
+
+(scratch reporter) `sensing_online`() -> bool
+
+> Returns whether the client is connected to the internet. Will not work for offline clients.
+
+# Data (lists/variables)
+
+(scratch block) `data_addtolist`(ITEM: string, LIST: list) -> nothing
 
